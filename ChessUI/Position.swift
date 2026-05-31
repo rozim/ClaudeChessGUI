@@ -25,6 +25,39 @@ public struct Position: Equatable {
         Position(pieces: Array(repeating: Array(repeating: nil, count: 8), count: 8))
     }
 
+    /// The piece-placement field of a FEN string (ranks 8 down to 1, '/'
+    /// separated, digits for runs of empty squares), e.g. for the start
+    /// position: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR".
+    public var fenPlacement: String {
+        var rows: [String] = []
+        for rank in stride(from: 7, through: 0, by: -1) {
+            var row = ""
+            var emptyRun = 0
+            for file in 0..<8 {
+                if let piece = piece(at: Square(file: file, rank: rank)) {
+                    if emptyRun > 0 { row += String(emptyRun); emptyRun = 0 }
+                    row.append(piece.fenCharacter)
+                } else {
+                    emptyRun += 1
+                }
+            }
+            if emptyRun > 0 { row += String(emptyRun) }
+            rows.append(row)
+        }
+        return rows.joined(separator: "/")
+    }
+
+    /// A full FEN string for this position. Only piece placement is modelled
+    /// here, so the remaining fields take the given defaults (which describe the
+    /// standard start position when used with `.standard`).
+    public func fen(sideToMove: PieceColor = .white,
+                    castling: String = "KQkq",
+                    enPassant: String = "-",
+                    halfmoveClock: Int = 0,
+                    fullmoveNumber: Int = 1) -> String {
+        "\(fenPlacement) \(sideToMove.rawValue) \(castling) \(enPassant) \(halfmoveClock) \(fullmoveNumber)"
+    }
+
     /// The standard chess starting position.
     public static var standard: Position {
         // File order a...h for the back rank.

@@ -60,4 +60,25 @@ final class PositionTests: XCTestCase {
         XCTAssertEqual(Piece(color: .black, kind: .pawn).assetName, "bP")
         XCTAssertEqual(Piece(color: .white, kind: .knight).assetName, "wN")
     }
+
+    func testStartingPositionFENPlacement() {
+        XCTAssertEqual(Position.standard.fenPlacement,
+                       "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR")
+    }
+
+    func testStartingPositionFullFEN() {
+        XCTAssertEqual(Position.standard.fen(),
+                       "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")
+    }
+
+    func testEmptyBoardFEN() {
+        XCTAssertEqual(Position.empty.fenPlacement, "8/8/8/8/8/8/8/8")
+    }
+
+    func testFenCharacters() {
+        XCTAssertEqual(Piece(color: .white, kind: .knight).fenCharacter, "N")
+        XCTAssertEqual(Piece(color: .black, kind: .knight).fenCharacter, "n")
+        XCTAssertEqual(Piece(color: .white, kind: .pawn).fenCharacter, "P")
+        XCTAssertEqual(Piece(color: .black, kind: .king).fenCharacter, "k")
+    }
 }

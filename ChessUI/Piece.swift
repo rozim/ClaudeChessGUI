@@ -32,4 +32,11 @@ public struct Piece: Equatable, Hashable {
     public var assetName: String {
         "\(color.rawValue)\(kind.rawValue)"
     }
+
+    /// The FEN letter for this piece: uppercase for White, lowercase for Black
+    /// (e.g. "N" for a white knight, "p" for a black pawn).
+    public var fenCharacter: Character {
+        let letter = kind.rawValue
+        return color == .white ? Character(letter) : Character(letter.lowercased())
+    }
 }

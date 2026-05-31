@@ -19,6 +19,14 @@
 		AB000000000000000000010B /* Piece.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000009 /* Piece.swift */; };
 		AB000000000000000000010C /* Position.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000A /* Position.swift */; };
 		AB000000000000000000010D /* PositionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000C /* PositionTests.swift */; };
+		AB000000000000000000010E /* UCIProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000D /* UCIProtocol.swift */; };
+		AB000000000000000000010F /* UCIEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000E /* UCIEngine.swift */; };
+		AB0000000000000000000110 /* EngineSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000F /* EngineSession.swift */; };
+		AB0000000000000000000111 /* EngineConfigView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000010 /* EngineConfigView.swift */; };
+		AB0000000000000000000112 /* UCIProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000D /* UCIProtocol.swift */; };
+		AB0000000000000000000113 /* UCIEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000E /* UCIEngine.swift */; };
+		AB0000000000000000000114 /* UCIProtocolTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000011 /* UCIProtocolTests.swift */; };
+		AB0000000000000000000115 /* UCIEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000012 /* UCIEngineTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -33,6 +41,12 @@
 		AB000000000000000000000A /* Position.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Position.swift; sourceTree = "<group>"; };
 		AB000000000000000000000B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AB000000000000000000000C /* PositionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PositionTests.swift; sourceTree = "<group>"; };
+		AB000000000000000000000D /* UCIProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UCIProtocol.swift; sourceTree = "<group>"; };
+		AB000000000000000000000E /* UCIEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UCIEngine.swift; sourceTree = "<group>"; };
+		AB000000000000000000000F /* EngineSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineSession.swift; sourceTree = "<group>"; };
+		AB0000000000000000000010 /* EngineConfigView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineConfigView.swift; sourceTree = "<group>"; };
+		AB0000000000000000000011 /* UCIProtocolTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UCIProtocolTests.swift; sourceTree = "<group>"; };
+		AB0000000000000000000012 /* UCIEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UCIEngineTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -71,6 +85,10 @@
 				AB0000000000000000000004 /* Square.swift */,
 				AB0000000000000000000009 /* Piece.swift */,
 				AB000000000000000000000A /* Position.swift */,
+				AB000000000000000000000D /* UCIProtocol.swift */,
+				AB000000000000000000000E /* UCIEngine.swift */,
+				AB000000000000000000000F /* EngineSession.swift */,
+				AB0000000000000000000010 /* EngineConfigView.swift */,
 				AB000000000000000000000B /* Assets.xcassets */,
 			);
 			path = ChessUI;
@@ -81,6 +99,8 @@
 			children = (
 				AB0000000000000000000007 /* SquareTests.swift */,
 				AB000000000000000000000C /* PositionTests.swift */,
+				AB0000000000000000000011 /* UCIProtocolTests.swift */,
+				AB0000000000000000000012 /* UCIEngineTests.swift */,
 			);
 			path = ChessUITests;
 			sourceTree = "<group>";
@@ -197,6 +217,10 @@
 				AB0000000000000000000104 /* Square.swift in Sources */,
 				AB0000000000000000000108 /* Piece.swift in Sources */,
 				AB0000000000000000000109 /* Position.swift in Sources */,
+				AB000000000000000000010E /* UCIProtocol.swift in Sources */,
+				AB000000000000000000010F /* UCIEngine.swift in Sources */,
+				AB0000000000000000000110 /* EngineSession.swift in Sources */,
+				AB0000000000000000000111 /* EngineConfigView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -209,6 +233,10 @@
 				AB000000000000000000010B /* Piece.swift in Sources */,
 				AB000000000000000000010C /* Position.swift in Sources */,
 				AB000000000000000000010D /* PositionTests.swift in Sources */,
+				AB0000000000000000000112 /* UCIProtocol.swift in Sources */,
+				AB0000000000000000000113 /* UCIEngine.swift in Sources */,
+				AB0000000000000000000114 /* UCIProtocolTests.swift in Sources */,
+				AB0000000000000000000115 /* UCIEngineTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -230,7 +258,7 @@
 					"DEBUG=1",
 					"$(inherited)",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -247,7 +275,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
 			};

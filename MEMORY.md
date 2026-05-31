@@ -34,7 +34,8 @@ xcodebuild -project ChessUI.xcodeproj -list
   path printed by the build, or just Run (⌘R) in Xcode.
 - Code signing: ad-hoc ("Sign to Run Locally"), CODE_SIGN_STYLE = Automatic,
   no team required. Hardened runtime auto-disabled under ad-hoc signing.
-- Deployment target: macOS 13.0. SWIFT_VERSION = 5.0.
+- Deployment target: macOS 14.0 (bumped from 13.0 for the two-parameter
+  `onChange(of:initial:_:)` SwiftUI API). SWIFT_VERSION = 5.0.
 
 ## Conventions
 - `Square(file:rank:)` is zero-based: file 0–7 = a–h, rank 0–7 = 1–8.
@@ -70,12 +71,32 @@ xcodebuild -project ChessUI.xcodeproj -list
   Use `killall ChessUI; open -n <app>` to force a fresh instance, then
   `screencapture -T 4 -o file.png`.
 
+## Engine / UCI layer (step 2)
+- `UCIProtocol.swift` — pure, testable parsers: `parseID`, `parseOption`
+  (keyword-driven so names/values with spaces work), `parseInfo` (depth/score/
+  pv...), `parseBestMove`. Types: `UCIOption`, `UCIOptionType`, `UCIInfo`
+  (`scoreText(sideToMove:)` orients the eval to White).
+- `UCIEngine.swift` — process driver. `validate(path:)` trims whitespace and
+  checks exists/not-dir/executable (returns `LaunchError`). Launches via
+  `Process`, streams stdout line-by-line on a private serial queue, writes
+  commands to stdin. Ignores SIGPIPE so writing to a dead engine can't crash us.
+- `EngineSession.swift` — `@MainActor ObservableObject`. Runs the handshake
+  (uci → parse id/options → uciok → isready → readyok = ready), then
+  `analyze(fen:sideToMove:)` sends `position fen` + `go infinite`; exposes
+  name/author/options/latestInfo/bestMove/transcript.
+- UI: `EngineConfigView` (sheet) = path field + Choose…(NSOpenPanel) + Connect +
+  status + per-type option editors (check/spin/combo/string/button → setoption).
+  `ContentView` = toolbar(Engine… + status) / board + Moves placeholder /
+  AnalysisView. Auto-reconnects on launch to the persisted `@AppStorage("enginePath")`.
+- A real Stockfish is installed at `/usr/local/bin/stockfish` (also lc0 at
+  /opt/homebrew/bin/lc0). Tests: mock-engine shell script for the handshake, plus
+  `testRealEngineAnalysisIfAvailable` (XCTSkip if no stockfish). 36 tests total.
+
 ## Status / steps (from CLAUDE.md)
-1. Display the chess board. — DONE (board grid + coordinate labels + pieces in
-   the standard starting position, rendered from SVG assets).
-2. Engine configuration dialog (path to binary). — TODO
-3. Display engine analysis. — TODO
-4. Drag & drop pieces with legal-move validation; send position to engine. — TODO
+1. Display the chess board. — DONE (board + labels + SVG pieces, start position).
+2. Engine config dialog + validate path (file/executable) + start engine +
+   UCI protocol + display analysis. — DONE.
+3. Drag & drop pieces with legal-move validation; send position to engine. — TODO
 
 ## Open decisions
 - SVG piece rendering: DECIDED — Cburnett SVG imagesets in the asset catalog.
