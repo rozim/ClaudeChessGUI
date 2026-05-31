@@ -60,6 +60,14 @@ xcodebuild -project ChessUI.xcodeproj -list
 - The original hand-drawn primitive-shape SVGs were replaced (user found them ugly).
 - Render in SwiftUI with `Image(piece.assetName)`.
 
+## Engine gotcha: always "stop" before re-analyzing
+- A "go infinite" search never ends on its own, and a fresh "go" blocks until
+  the previous search finishes. So `EngineSession.analyze` must ALWAYS send
+  "stop" before `position`/`go` — do NOT gate it on an `analysing` flag, because
+  the stale "bestmove" from the just-stopped search clears that flag before the
+  next move, and skipping the stop deadlocks the engine ("Analysing…" forever
+  with an empty/stale PV). Regression test: `EngineSessionTests` (real Stockfish).
+
 ## Shell gotcha (zsh)
 - zsh does NOT word-split unquoted scalars, so `for x in $str` iterates ONCE over
   the whole string. Use an explicit array / index loop, or `${=str}`. (Bit me when

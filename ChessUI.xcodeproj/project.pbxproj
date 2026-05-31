@@ -38,6 +38,8 @@
 		AB000000000000000000011E /* SAN.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000018 /* SAN.swift */; };
 		AB000000000000000000011F /* SAN.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000018 /* SAN.swift */; };
 		AB0000000000000000000120 /* SANTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000019 /* SANTests.swift */; };
+		AB0000000000000000000121 /* EngineSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000F /* EngineSession.swift */; };
+		AB0000000000000000000122 /* EngineSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000001A /* EngineSessionTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -65,6 +67,7 @@
 		AB0000000000000000000017 /* GameControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameControllerTests.swift; sourceTree = "<group>"; };
 		AB0000000000000000000018 /* SAN.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SAN.swift; sourceTree = "<group>"; };
 		AB0000000000000000000019 /* SANTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SANTests.swift; sourceTree = "<group>"; };
+		AB000000000000000000001A /* EngineSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineSessionTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -124,6 +127,7 @@
 				AB0000000000000000000015 /* MoveGenerationTests.swift */,
 				AB0000000000000000000017 /* GameControllerTests.swift */,
 				AB0000000000000000000019 /* SANTests.swift */,
+				AB000000000000000000001A /* EngineSessionTests.swift */,
 				AB0000000000000000000011 /* UCIProtocolTests.swift */,
 				AB0000000000000000000012 /* UCIEngineTests.swift */,
 			);
@@ -269,6 +273,8 @@
 				AB000000000000000000011D /* GameControllerTests.swift in Sources */,
 				AB000000000000000000011F /* SAN.swift in Sources */,
 				AB0000000000000000000120 /* SANTests.swift in Sources */,
+				AB0000000000000000000121 /* EngineSession.swift in Sources */,
+				AB0000000000000000000122 /* EngineSessionTests.swift in Sources */,
 				AB0000000000000000000112 /* UCIProtocol.swift in Sources */,
 				AB0000000000000000000113 /* UCIEngine.swift in Sources */,
 				AB0000000000000000000114 /* UCIProtocolTests.swift in Sources */,

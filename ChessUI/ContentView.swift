@@ -184,7 +184,7 @@ private struct AnalysisView: View {
                         .textSelection(.enabled)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
-                    Text(session.isReady ? "Analysing…" : "Connect an engine to see analysis.")
+                    Text(session.isReady ? "Analyzing…" : "Connect an engine to see analysis.")
                         .foregroundStyle(.secondary).font(.callout)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }

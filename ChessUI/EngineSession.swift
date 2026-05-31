@@ -59,9 +59,9 @@ final class EngineSession: ObservableObject {
     private let transcriptLimit = 500
 
     private var engine: UCIEngine?
-    /// The position to (re)start analysing once the engine reports ready.
+    /// The position to (re)start analyzing once the engine reports ready.
     private var analyzedState: GameState?
-    private var analysing = false
+    private var analyzing = false
 
     var isReady: Bool { state == .ready }
 
@@ -95,7 +95,7 @@ final class EngineSession: ObservableObject {
 
     /// Stops any analysis and shuts the engine down.
     func stop() {
-        analysing = false
+        analyzing = false
         analyzedState = nil
         engine?.stop()
         engine = nil
@@ -107,23 +107,28 @@ final class EngineSession: ObservableObject {
 
     // MARK: - Analysis
 
-    /// Sets the position to analyse. Starts immediately if the engine is ready,
+    /// Sets the position to analyze. Starts immediately if the engine is ready,
     /// otherwise remembers it until the handshake completes. The full state is
     /// kept so PV moves can be converted to SAN.
     func analyze(state: GameState) {
         analyzedState = state
         if isReady {
-            // UCI requires stopping the current search before changing position.
-            if analysing { engine?.send("stop") }
-            startAnalysingPending()
+            // Always stop the current search before changing position. A prior
+            // "go infinite" never ends on its own, and a fresh "go" blocks until
+            // the previous search finishes — so skipping this deadlocks the
+            // engine. "stop" is harmless when nothing is searching. We can't rely
+            // on `analyzing`: a stale "bestmove" from the just-stopped search
+            // clears it before the next move.
+            engine?.send("stop")
+            startAnalyzingPending()
         }
     }
 
     /// Tells the engine to stop searching (keeps the process alive).
-    func stopAnalysing() {
-        guard analysing else { return }
+    func stopAnalyzing() {
+        guard analyzing else { return }
         engine?.send("stop")
-        analysing = false
+        analyzing = false
     }
 
     /// Applies a new value for an engine option.
@@ -137,13 +142,13 @@ final class EngineSession: ObservableObject {
 
     // MARK: - Engine I/O
 
-    private func startAnalysingPending() {
+    private func startAnalyzingPending() {
         guard let state = analyzedState, let engine else { return }
         analysis = nil
         bestMove = nil
         engine.send("position fen \(state.fen())")
         engine.send("go infinite")
-        analysing = true
+        analyzing = true
     }
 
     private func handle(_ line: String) {
@@ -164,19 +169,19 @@ final class EngineSession: ObservableObject {
         } else if line == "readyok" {
             if state == .starting {
                 state = .ready
-                if analyzedState != nil { startAnalysingPending() }
+                if analyzedState != nil { startAnalyzingPending() }
             }
         } else if let info = UCIProtocol.parseInfo(line), !info.pv.isEmpty {
             // Per step 4: only examine info lines that carry a "pv" token.
             updateAnalysis(from: info)
         } else if let move = UCIProtocol.parseBestMove(line) {
             bestMove = move
-            analysing = false
+            analyzing = false
         }
     }
 
     /// Builds the displayable analysis line, converting the PV (UCI moves) to
-    /// SAN from the analysed position.
+    /// SAN from the analyzed position.
     private func updateAnalysis(from info: UCIInfo) {
         guard let state = analyzedState else { return }
         analysis = AnalysisLine(
@@ -189,7 +194,7 @@ final class EngineSession: ObservableObject {
     }
 
     private func handleTermination() {
-        analysing = false
+        analyzing = false
         engine = nil
         if case .failed = state { return }
         state = .stopped
