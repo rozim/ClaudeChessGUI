@@ -52,6 +52,21 @@ final class GameControllerTests: XCTestCase {
         XCTAssertTrue(c.moveHistory.isEmpty)
     }
 
+    func testSANHistoryTracksMoves() {
+        let c = GameController()
+        c.attemptMove(from: sq("e2"), to: sq("e4"))
+        c.attemptMove(from: sq("e7"), to: sq("e5"))
+        c.attemptMove(from: sq("g1"), to: sq("f3"))
+        c.attemptMove(from: sq("b8"), to: sq("c6"))
+        XCTAssertEqual(c.sanHistory, ["e4", "e5", "Nf3", "Nc6"])
+
+        c.undo()
+        XCTAssertEqual(c.sanHistory, ["e4", "e5", "Nf3"])
+
+        c.reset()
+        XCTAssertTrue(c.sanHistory.isEmpty)
+    }
+
     func testStatusText() {
         let c = GameController()
         XCTAssertEqual(c.statusText, "White to move")

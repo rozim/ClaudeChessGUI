@@ -25,7 +25,7 @@ struct ContentView: View {
                 }
                 .frame(minWidth: 320, minHeight: 360)
 
-                MovesView(moves: game.moveHistory)
+                MovesView(sanMoves: game.sanHistory)
                     .frame(minWidth: 170)
             }
             .frame(minHeight: 380)
@@ -103,9 +103,9 @@ struct ContentView: View {
     }
 }
 
-/// The move list, shown as numbered pairs in coordinate (UCI) notation.
+/// The move list, shown as numbered pairs in SAN.
 private struct MovesView: View {
-    let moves: [Move]
+    let sanMoves: [String]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -117,8 +117,8 @@ private struct MovesView: View {
                             HStack(alignment: .firstTextBaseline, spacing: 6) {
                                 Text("\(index + 1).").foregroundStyle(.secondary)
                                     .frame(width: 28, alignment: .trailing)
-                                Text(row.white).frame(width: 56, alignment: .leading)
-                                Text(row.black ?? "").frame(width: 56, alignment: .leading)
+                                Text(row.white).frame(width: 60, alignment: .leading)
+                                Text(row.black ?? "").frame(width: 60, alignment: .leading)
                             }
                             .font(.system(.callout, design: .monospaced))
                             .id(index)
@@ -130,7 +130,7 @@ private struct MovesView: View {
                     if count > 0 { proxy.scrollTo(count - 1, anchor: .bottom) }
                 }
             }
-            if moves.isEmpty {
+            if sanMoves.isEmpty {
                 Text("Make a move to begin.").font(.caption).foregroundStyle(.secondary)
             }
         }
@@ -138,12 +138,13 @@ private struct MovesView: View {
         .padding(8)
     }
 
+    /// Groups the SAN moves into White/Black pairs for numbered display.
     private var rows: [(white: String, black: String?)] {
         var result: [(String, String?)] = []
         var i = 0
-        while i < moves.count {
-            let white = moves[i].uci
-            let black = i + 1 < moves.count ? moves[i + 1].uci : nil
+        while i < sanMoves.count {
+            let white = sanMoves[i]
+            let black = i + 1 < sanMoves.count ? sanMoves[i + 1] : nil
             result.append((white, black))
             i += 2
         }

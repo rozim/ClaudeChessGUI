@@ -133,6 +133,9 @@ xcodebuild -project ChessUI.xcodeproj -list
    engine. — DONE (tap-to-move also supported; promotion chooser; undo/new game).
 4. Smarter analysis display: only pv-bearing info lines; show depth, score, and
    the PV converted to SAN. — DONE.
+5. Moves pane displays moves in SAN. — DONE. GameController records `sanHistory`
+   (SAN computed from the pre-move position as each move is played; popped on
+   undo, cleared on reset/load); MovesView renders it as numbered W/B pairs.
 
 ## Open decisions
 - SVG piece rendering: DECIDED — Cburnett SVG imagesets in the asset catalog.

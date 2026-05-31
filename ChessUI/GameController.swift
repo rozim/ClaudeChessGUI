@@ -15,6 +15,9 @@ final class GameController: ObservableObject {
 
     @Published private(set) var game: GameState = .standard
     @Published private(set) var moveHistory: [Move] = []
+    /// SAN for each played move, recorded as the move is made (the SAN of a move
+    /// depends on the position it was played in).
+    @Published private(set) var sanHistory: [String] = []
     private var stateHistory: [GameState] = []
 
     var position: Position { game.position }
@@ -66,20 +69,25 @@ final class GameController: ObservableObject {
     }
 
     func apply(_ move: Move) {
+        // Compute SAN against the position *before* the move is made.
+        let san = game.san(for: move) ?? move.uci
         stateHistory.append(game)
         game = game.make(move)
         moveHistory.append(move)
+        sanHistory.append(san)
     }
 
     func undo() {
         guard let previous = stateHistory.popLast() else { return }
         game = previous
         if !moveHistory.isEmpty { moveHistory.removeLast() }
+        if !sanHistory.isEmpty { sanHistory.removeLast() }
     }
 
     func reset() {
         game = .standard
         moveHistory = []
+        sanHistory = []
         stateHistory = []
     }
 
@@ -90,6 +98,7 @@ final class GameController: ObservableObject {
         guard let state = GameState(fen: fen) else { return false }
         game = state
         moveHistory = []
+        sanHistory = []
         stateHistory = []
         return true
     }
