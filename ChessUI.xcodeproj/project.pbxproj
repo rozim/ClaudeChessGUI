@@ -1,0 +1,365 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AB0000000000000000000101 /* ChessApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000001 /* ChessApp.swift */; };
+		AB0000000000000000000102 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000002 /* ContentView.swift */; };
+		AB0000000000000000000103 /* BoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000003 /* BoardView.swift */; };
+		AB0000000000000000000104 /* Square.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000004 /* Square.swift */; };
+		AB0000000000000000000106 /* Square.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000004 /* Square.swift */; };
+		AB0000000000000000000107 /* SquareTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000007 /* SquareTests.swift */; };
+		AB0000000000000000000108 /* Piece.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000009 /* Piece.swift */; };
+		AB0000000000000000000109 /* Position.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000A /* Position.swift */; };
+		AB000000000000000000010A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000B /* Assets.xcassets */; };
+		AB000000000000000000010B /* Piece.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000009 /* Piece.swift */; };
+		AB000000000000000000010C /* Position.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000A /* Position.swift */; };
+		AB000000000000000000010D /* PositionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000C /* PositionTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AB0000000000000000000001 /* ChessApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChessApp.swift; sourceTree = "<group>"; };
+		AB0000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		AB0000000000000000000003 /* BoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardView.swift; sourceTree = "<group>"; };
+		AB0000000000000000000004 /* Square.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Square.swift; sourceTree = "<group>"; };
+		AB0000000000000000000006 /* ChessUI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ChessUI.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB0000000000000000000007 /* SquareTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SquareTests.swift; sourceTree = "<group>"; };
+		AB0000000000000000000008 /* ChessUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ChessUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB0000000000000000000009 /* Piece.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Piece.swift; sourceTree = "<group>"; };
+		AB000000000000000000000A /* Position.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Position.swift; sourceTree = "<group>"; };
+		AB000000000000000000000B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AB000000000000000000000C /* PositionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PositionTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AB0000000000000000000402 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB0000000000000000000405 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AB0000000000000000000201 = {
+			isa = PBXGroup;
+			children = (
+				AB0000000000000000000202 /* ChessUI */,
+				AB0000000000000000000203 /* ChessUITests */,
+				AB0000000000000000000204 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AB0000000000000000000202 /* ChessUI */ = {
+			isa = PBXGroup;
+			children = (
+				AB0000000000000000000001 /* ChessApp.swift */,
+				AB0000000000000000000002 /* ContentView.swift */,
+				AB0000000000000000000003 /* BoardView.swift */,
+				AB0000000000000000000004 /* Square.swift */,
+				AB0000000000000000000009 /* Piece.swift */,
+				AB000000000000000000000A /* Position.swift */,
+				AB000000000000000000000B /* Assets.xcassets */,
+			);
+			path = ChessUI;
+			sourceTree = "<group>";
+		};
+		AB0000000000000000000203 /* ChessUITests */ = {
+			isa = PBXGroup;
+			children = (
+				AB0000000000000000000007 /* SquareTests.swift */,
+				AB000000000000000000000C /* PositionTests.swift */,
+			);
+			path = ChessUITests;
+			sourceTree = "<group>";
+		};
+		AB0000000000000000000204 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AB0000000000000000000006 /* ChessUI.app */,
+				AB0000000000000000000008 /* ChessUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AB0000000000000000000301 /* ChessUI */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AB0000000000000000000502 /* Build configuration list for PBXNativeTarget "ChessUI" */;
+			buildPhases = (
+				AB0000000000000000000401 /* Sources */,
+				AB0000000000000000000402 /* Frameworks */,
+				AB0000000000000000000403 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ChessUI;
+			productName = ChessUI;
+			productReference = AB0000000000000000000006 /* ChessUI.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AB0000000000000000000302 /* ChessUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AB0000000000000000000503 /* Build configuration list for PBXNativeTarget "ChessUITests" */;
+			buildPhases = (
+				AB0000000000000000000404 /* Sources */,
+				AB0000000000000000000405 /* Frameworks */,
+				AB0000000000000000000406 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ChessUITests;
+			productName = ChessUITests;
+			productReference = AB0000000000000000000008 /* ChessUITests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AB0000000000000000000701 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2650;
+				LastUpgradeCheck = 2650;
+				TargetAttributes = {
+					AB0000000000000000000301 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					AB0000000000000000000302 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+				};
+			};
+			buildConfigurationList = AB0000000000000000000501 /* Build configuration list for PBXProject "ChessUI" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AB0000000000000000000201;
+			productRefGroup = AB0000000000000000000204 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AB0000000000000000000301 /* ChessUI */,
+				AB0000000000000000000302 /* ChessUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AB0000000000000000000403 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AB000000000000000000010A /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB0000000000000000000406 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AB0000000000000000000401 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AB0000000000000000000101 /* ChessApp.swift in Sources */,
+				AB0000000000000000000102 /* ContentView.swift in Sources */,
+				AB0000000000000000000103 /* BoardView.swift in Sources */,
+				AB0000000000000000000104 /* Square.swift in Sources */,
+				AB0000000000000000000108 /* Piece.swift in Sources */,
+				AB0000000000000000000109 /* Position.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB0000000000000000000404 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AB0000000000000000000106 /* Square.swift in Sources */,
+				AB0000000000000000000107 /* SquareTests.swift in Sources */,
+				AB000000000000000000010B /* Piece.swift in Sources */,
+				AB000000000000000000010C /* Position.swift in Sources */,
+				AB000000000000000000010D /* PositionTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AB0000000000000000000601 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		AB0000000000000000000602 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		AB0000000000000000000603 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainNibFile = "";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.ChessUI;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AB0000000000000000000604 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainNibFile = "";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.ChessUI;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AB0000000000000000000605 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.ChessUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AB0000000000000000000606 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.ChessUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AB0000000000000000000501 /* Build configuration list for PBXProject "ChessUI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB0000000000000000000601 /* Debug */,
+				AB0000000000000000000602 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AB0000000000000000000502 /* Build configuration list for PBXNativeTarget "ChessUI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB0000000000000000000603 /* Debug */,
+				AB0000000000000000000604 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AB0000000000000000000503 /* Build configuration list for PBXNativeTarget "ChessUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB0000000000000000000605 /* Debug */,
+				AB0000000000000000000606 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AB0000000000000000000701 /* Project object */;
+}
