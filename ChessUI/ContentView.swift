@@ -57,7 +57,7 @@ struct ContentView: View {
     /// Sends the current position to the engine for analysis, if connected.
     private func requestAnalysis() {
         guard session.isReady else { return }
-        session.analyze(fen: game.fen, sideToMove: game.sideToMove)
+        session.analyze(state: game.game)
     }
 
     private var toolbar: some View {
@@ -158,8 +158,16 @@ private struct AnalysisView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack {
+            HStack(spacing: 14) {
                 Text("Analysis").font(.headline)
+                if let line = session.analysis {
+                    if let depth = line.depth {
+                        Text("depth \(depth)").monospacedDigit().font(.callout)
+                    }
+                    if let score = line.scoreText {
+                        Text(score).bold().monospacedDigit().font(.callout)
+                    }
+                }
                 Spacer()
                 if let move = session.bestMove {
                     Text("best: \(move)").font(.callout).monospaced()
@@ -167,49 +175,25 @@ private struct AnalysisView: View {
                 }
             }
 
-            summaryLine
-            Divider()
-
-            ScrollViewReader { proxy in
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 1) {
-                        ForEach(Array(session.transcript.enumerated()), id: \.offset) { item in
-                            Text(item.element)
-                                .font(.system(.caption, design: .monospaced))
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .id(item.offset)
-                        }
-                    }
-                }
-                .onChange(of: session.transcript.count) { _, count in
-                    if count > 0 { proxy.scrollTo(count - 1, anchor: .bottom) }
+            // The principal variation, in SAN.
+            ScrollView {
+                if let line = session.analysis, !line.pvSAN.isEmpty {
+                    Text(line.numberedPV)
+                        .font(.system(.body, design: .monospaced))
+                        .textSelection(.enabled)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    Text(session.isReady ? "Analysing…" : "Connect an engine to see analysis.")
+                        .foregroundStyle(.secondary).font(.callout)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .padding(8)
             .background(Color(nsColor: .textBackgroundColor))
             .clipShape(RoundedRectangle(cornerRadius: 6))
         }
         .padding(8)
-    }
-
-    @ViewBuilder
-    private var summaryLine: some View {
-        if let info = session.latestInfo {
-            HStack(spacing: 14) {
-                if let depth = info.depth { Text("depth \(depth)").monospacedDigit() }
-                if let score = info.scoreText(sideToMove: session.sideToMove) {
-                    Text(score).bold().monospacedDigit()
-                }
-                if !info.pv.isEmpty {
-                    Text(info.pv.prefix(10).joined(separator: " "))
-                        .lineLimit(1).truncationMode(.tail)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .font(.callout)
-        } else {
-            Text(session.isReady ? "Analysing…" : "Connect an engine to see analysis.")
-                .foregroundStyle(.secondary).font(.callout)
-        }
     }
 }
 

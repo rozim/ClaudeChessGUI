@@ -17,24 +17,50 @@ final class EngineSession: ObservableObject {
         case stopped
     }
 
+    /// A principal-variation analysis line, ready for display: depth, score, and
+    /// the PV already converted to SAN with move numbering.
+    struct AnalysisLine: Equatable {
+        var depth: Int?
+        var scoreText: String?
+        var pvSAN: [String]
+        var startMoveNumber: Int
+        var startSide: PieceColor
+
+        /// The PV formatted with move numbers, e.g. "1.d4 d5 2.c4 e6 ...".
+        var numberedPV: String {
+            var parts: [String] = []
+            var moveNumber = startMoveNumber
+            var side = startSide
+            for (i, san) in pvSAN.enumerated() {
+                if side == .white {
+                    parts.append("\(moveNumber).\(san)")
+                    side = .black
+                } else {
+                    parts.append(i == 0 ? "\(moveNumber)…\(san)" : san)
+                    side = .white
+                    moveNumber += 1
+                }
+            }
+            return parts.joined(separator: " ")
+        }
+    }
+
     @Published private(set) var state: State = .idle
     @Published private(set) var name: String = ""
     @Published private(set) var author: String = ""
     @Published private(set) var options: [UCIOption] = []
 
-    /// Latest analysis line (the engine's current best line).
-    @Published private(set) var latestInfo: UCIInfo?
+    /// Current best analysis line (only PV-bearing info lines update this).
+    @Published private(set) var analysis: AnalysisLine?
     @Published private(set) var bestMove: String?
-    /// Side to move for the position being analysed (for score orientation).
-    @Published private(set) var sideToMove: PieceColor = .white
 
-    /// Rolling transcript of raw engine output, for the analysis pane / debugging.
+    /// Rolling transcript of raw engine output, for debugging.
     @Published private(set) var transcript: [String] = []
     private let transcriptLimit = 500
 
     private var engine: UCIEngine?
     /// The position to (re)start analysing once the engine reports ready.
-    private var pendingFEN: String?
+    private var analyzedState: GameState?
     private var analysing = false
 
     var isReady: Bool { state == .ready }
@@ -45,7 +71,7 @@ final class EngineSession: ObservableObject {
     func start(path: String) {
         stop()
         name = ""; author = ""; options = []
-        latestInfo = nil; bestMove = nil; transcript = []
+        analysis = nil; bestMove = nil; transcript = []
         state = .starting
 
         let engine = UCIEngine(
@@ -70,7 +96,7 @@ final class EngineSession: ObservableObject {
     /// Stops any analysis and shuts the engine down.
     func stop() {
         analysing = false
-        pendingFEN = nil
+        analyzedState = nil
         engine?.stop()
         engine = nil
         if state != .idle && state != .failed("") {
@@ -82,10 +108,10 @@ final class EngineSession: ObservableObject {
     // MARK: - Analysis
 
     /// Sets the position to analyse. Starts immediately if the engine is ready,
-    /// otherwise remembers it until the handshake completes.
-    func analyze(fen: String, sideToMove: PieceColor) {
-        self.sideToMove = sideToMove
-        pendingFEN = fen
+    /// otherwise remembers it until the handshake completes. The full state is
+    /// kept so PV moves can be converted to SAN.
+    func analyze(state: GameState) {
+        analyzedState = state
         if isReady {
             // UCI requires stopping the current search before changing position.
             if analysing { engine?.send("stop") }
@@ -112,10 +138,10 @@ final class EngineSession: ObservableObject {
     // MARK: - Engine I/O
 
     private func startAnalysingPending() {
-        guard let fen = pendingFEN, let engine else { return }
-        latestInfo = nil
+        guard let state = analyzedState, let engine else { return }
+        analysis = nil
         bestMove = nil
-        engine.send("position fen \(fen)")
+        engine.send("position fen \(state.fen())")
         engine.send("go infinite")
         analysing = true
     }
@@ -138,14 +164,28 @@ final class EngineSession: ObservableObject {
         } else if line == "readyok" {
             if state == .starting {
                 state = .ready
-                if pendingFEN != nil { startAnalysingPending() }
+                if analyzedState != nil { startAnalysingPending() }
             }
-        } else if let info = UCIProtocol.parseInfo(line) {
-            latestInfo = info
+        } else if let info = UCIProtocol.parseInfo(line), !info.pv.isEmpty {
+            // Per step 4: only examine info lines that carry a "pv" token.
+            updateAnalysis(from: info)
         } else if let move = UCIProtocol.parseBestMove(line) {
             bestMove = move
             analysing = false
         }
+    }
+
+    /// Builds the displayable analysis line, converting the PV (UCI moves) to
+    /// SAN from the analysed position.
+    private func updateAnalysis(from info: UCIInfo) {
+        guard let state = analyzedState else { return }
+        analysis = AnalysisLine(
+            depth: info.depth,
+            scoreText: info.scoreText(sideToMove: state.sideToMove),
+            pvSAN: state.sanLine(forUCIMoves: info.pv),
+            startMoveNumber: state.fullmoveNumber,
+            startSide: state.sideToMove
+        )
     }
 
     private func handleTermination() {

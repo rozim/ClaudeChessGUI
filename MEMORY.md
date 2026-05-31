@@ -112,12 +112,27 @@ xcodebuild -project ChessUI.xcodeproj -list
 - GUI drag/tap can't be unit-tested headlessly (System Events needs a11y perms);
   the move/validation/undo/promotion logic is covered by tests instead. 52 tests.
 
+## SAN + smarter analysis display (step 4)
+- `SAN.swift` — `Move(uci:)` parser, and `GameState.san(for:)` (captures,
+  disambiguation by file/rank, castling O-O/O-O-O, promotion `=Q`, en passant,
+  `+`/`#` suffixes) plus `sanLine(forUCIMoves:)` to convert a whole engine PV.
+- `EngineSession` now publishes `AnalysisLine` (depth, scoreText, pvSAN,
+  start move number/side; `numberedPV` formats "1.d4 d5 2.c4 …"). Only `info`
+  lines containing a separate `pv` token update it (parseInfo already treats
+  `pv` and `multipv` as distinct tokens). The PV's UCI moves are converted to
+  SAN against the analysed `GameState`.
+- `AnalysisView` shows depth + score + the SAN PV (selectable). Raw transcript
+  pane was dropped in favour of the structured line.
+- Tested incl. converting the full 51-move example PV from CLAUDE.md. 63 tests.
+
 ## Status / steps (from CLAUDE.md)
 1. Display the chess board. — DONE (board + labels + SVG pieces, start position).
 2. Engine config dialog + validate path (file/executable) + start engine +
    UCI protocol + display analysis. — DONE.
 3. Drag & drop pieces + legal-move validation + send updated position to
    engine. — DONE (tap-to-move also supported; promotion chooser; undo/new game).
+4. Smarter analysis display: only pv-bearing info lines; show depth, score, and
+   the PV converted to SAN. — DONE.
 
 ## Open decisions
 - SVG piece rendering: DECIDED — Cburnett SVG imagesets in the asset catalog.
