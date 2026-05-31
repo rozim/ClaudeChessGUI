@@ -92,11 +92,32 @@ xcodebuild -project ChessUI.xcodeproj -list
   /opt/homebrew/bin/lc0). Tests: mock-engine shell script for the handshake, plus
   `testRealEngineAnalysisIfAvailable` (XCTSkip if no stockfish). 36 tests total.
 
+## Rules engine + interaction (step 3)
+- `Move.swift` — from/to/promotion, `.uci` string.
+- `GameState.swift` — full state (flat `[Piece?]` indexed rank*8+file, side,
+  `CastlingRights` OptionSet, enPassant, clocks). FEN parse + generate, attack
+  detection, legal move generation (pins/castling/en passant/promotion handled),
+  `make`, `isInCheck`, `isCheckmate`/`isStalemate`, and `perft`. Validated by
+  perft vs known refs: startpos perft(4)=197281, Kiwipete perft(3)=97862,
+  position-3 perft(4)=43238.
+- `GameController.swift` — `@MainActor ObservableObject`. `attemptMove(from:to:
+  promotion:)` returns `.made/.illegal/.needsPromotion`; history + `undo`,
+  `reset`, `load(fen:)`, `statusText`, `checkedKingSquare`.
+- `BoardView.swift` — rewritten: drag-and-drop AND tap-to-move, legal-target
+  dots/rings, last-move + check highlights, and a promotion chooser overlay.
+  Only side-to-move pieces are draggable; illegal drops snap back.
+- `ContentView` wires it together: Undo / New Game buttons, status line, a real
+  move list (UCI pairs), and `onChange(of: game.game)` re-sends FEN to the engine
+  (`EngineSession.analyze` now sends `stop` before re-searching).
+- GUI drag/tap can't be unit-tested headlessly (System Events needs a11y perms);
+  the move/validation/undo/promotion logic is covered by tests instead. 52 tests.
+
 ## Status / steps (from CLAUDE.md)
 1. Display the chess board. — DONE (board + labels + SVG pieces, start position).
 2. Engine config dialog + validate path (file/executable) + start engine +
    UCI protocol + display analysis. — DONE.
-3. Drag & drop pieces with legal-move validation; send position to engine. — TODO
+3. Drag & drop pieces + legal-move validation + send updated position to
+   engine. — DONE (tap-to-move also supported; promotion chooser; undo/new game).
 
 ## Open decisions
 - SVG piece rendering: DECIDED — Cburnett SVG imagesets in the asset catalog.

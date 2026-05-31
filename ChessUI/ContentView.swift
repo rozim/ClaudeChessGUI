@@ -1,16 +1,13 @@
 import SwiftUI
 
-/// Top-level view: the chess board, a placeholder moves pane, and the engine
+/// Top-level view: the interactive chess board, the move list, and the engine
 /// analysis pane, plus access to the engine configuration dialog.
 struct ContentView: View {
     @StateObject private var session = EngineSession()
+    @StateObject private var game = GameController()
     @State private var showEngineConfig = false
     /// Last-used engine path, shared with the configuration dialog.
     @AppStorage("enginePath") private var enginePath: String = ""
-
-    /// The position shown on the board. Fixed to the start position until drag
-    /// and drop arrives in step 3.
-    private let position = Position.standard
 
     var body: some View {
         VStack(spacing: 0) {
@@ -19,14 +16,19 @@ struct ContentView: View {
 
             // Row 1: board on the left, moves pane on the right.
             HSplitView {
-                BoardView(position: position)
-                    .padding(8)
-                    .frame(minWidth: 320, minHeight: 320)
+                VStack(spacing: 6) {
+                    BoardView(controller: game)
+                        .padding(8)
+                    Text(game.statusText)
+                        .font(.callout).bold()
+                        .foregroundStyle(game.isGameOver ? .red : .primary)
+                }
+                .frame(minWidth: 320, minHeight: 360)
 
-                MovesPlaceholderView()
-                    .frame(minWidth: 160)
+                MovesView(moves: game.moveHistory)
+                    .frame(minWidth: 170)
             }
-            .frame(minHeight: 340)
+            .frame(minHeight: 380)
 
             Divider()
 
@@ -34,18 +36,17 @@ struct ContentView: View {
             AnalysisView(session: session)
                 .frame(minHeight: 140)
         }
-        .frame(minWidth: 640, minHeight: 560)
+        .frame(minWidth: 680, minHeight: 600)
         .sheet(isPresented: $showEngineConfig) {
             EngineConfigView(session: session)
         }
         .onChange(of: session.state) { _, newState in
-            // Once the engine is ready, analyse the current position.
-            if newState == .ready {
-                session.analyze(fen: position.fen(), sideToMove: .white)
-            }
+            if newState == .ready { requestAnalysis() }
+        }
+        .onChange(of: game.game) { _, _ in
+            requestAnalysis()
         }
         .onAppear {
-            // Reconnect to the last-used engine, if one was configured.
             let trimmed = enginePath.trimmingCharacters(in: .whitespacesAndNewlines)
             if session.state == .idle, !trimmed.isEmpty {
                 session.start(path: trimmed)
@@ -53,16 +54,28 @@ struct ContentView: View {
         }
     }
 
+    /// Sends the current position to the engine for analysis, if connected.
+    private func requestAnalysis() {
+        guard session.isReady else { return }
+        session.analyze(fen: game.fen, sideToMove: game.sideToMove)
+    }
+
     private var toolbar: some View {
         HStack(spacing: 12) {
-            Button {
-                showEngineConfig = true
-            } label: {
+            Button { showEngineConfig = true } label: {
                 Label("Engine…", systemImage: "cpu")
             }
 
-            engineStatus
+            Button { game.undo() } label: {
+                Label("Undo", systemImage: "arrow.uturn.backward")
+            }
+            .disabled(game.moveHistory.isEmpty)
 
+            Button { game.reset() } label: {
+                Label("New Game", systemImage: "arrow.clockwise")
+            }
+
+            engineStatus
             Spacer()
         }
         .padding(8)
@@ -74,8 +87,7 @@ struct ContentView: View {
         case .ready:
             Label(session.name.isEmpty ? "Engine ready" : session.name,
                   systemImage: "checkmark.circle.fill")
-                .foregroundStyle(.green)
-                .font(.callout)
+                .foregroundStyle(.green).font(.callout)
         case .starting:
             Label("Starting…", systemImage: "hourglass").font(.callout)
         case .failed:
@@ -91,19 +103,51 @@ struct ContentView: View {
     }
 }
 
-/// Placeholder for the PGN moves pane (implemented in a later step).
-private struct MovesPlaceholderView: View {
+/// The move list, shown as numbered pairs in coordinate (UCI) notation.
+private struct MovesView: View {
+    let moves: [Move]
+
     var body: some View {
-        VStack {
+        VStack(alignment: .leading, spacing: 4) {
             Text("Moves").font(.headline)
-            Spacer()
-            Text("PGN move list coming soon")
-                .foregroundStyle(.secondary)
-                .font(.caption)
-            Spacer()
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 2) {
+                        ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
+                            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                                Text("\(index + 1).").foregroundStyle(.secondary)
+                                    .frame(width: 28, alignment: .trailing)
+                                Text(row.white).frame(width: 56, alignment: .leading)
+                                Text(row.black ?? "").frame(width: 56, alignment: .leading)
+                            }
+                            .font(.system(.callout, design: .monospaced))
+                            .id(index)
+                        }
+                    }
+                    .padding(.vertical, 2)
+                }
+                .onChange(of: rows.count) { _, count in
+                    if count > 0 { proxy.scrollTo(count - 1, anchor: .bottom) }
+                }
+            }
+            if moves.isEmpty {
+                Text("Make a move to begin.").font(.caption).foregroundStyle(.secondary)
+            }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(8)
+    }
+
+    private var rows: [(white: String, black: String?)] {
+        var result: [(String, String?)] = []
+        var i = 0
+        while i < moves.count {
+            let white = moves[i].uci
+            let black = i + 1 < moves.count ? moves[i + 1].uci : nil
+            result.append((white, black))
+            i += 2
+        }
+        return result
     }
 }
 
@@ -124,7 +168,6 @@ private struct AnalysisView: View {
             }
 
             summaryLine
-
             Divider()
 
             ScrollViewReader { proxy in
@@ -152,24 +195,20 @@ private struct AnalysisView: View {
     private var summaryLine: some View {
         if let info = session.latestInfo {
             HStack(spacing: 14) {
-                if let depth = info.depth {
-                    Text("depth \(depth)").monospacedDigit()
-                }
+                if let depth = info.depth { Text("depth \(depth)").monospacedDigit() }
                 if let score = info.scoreText(sideToMove: session.sideToMove) {
                     Text(score).bold().monospacedDigit()
                 }
                 if !info.pv.isEmpty {
-                    Text(info.pv.prefix(8).joined(separator: " "))
-                        .lineLimit(1)
-                        .truncationMode(.tail)
+                    Text(info.pv.prefix(10).joined(separator: " "))
+                        .lineLimit(1).truncationMode(.tail)
                         .foregroundStyle(.secondary)
                 }
             }
             .font(.callout)
         } else {
             Text(session.isReady ? "Analysing…" : "Connect an engine to see analysis.")
-                .foregroundStyle(.secondary)
-                .font(.callout)
+                .foregroundStyle(.secondary).font(.callout)
         }
     }
 }

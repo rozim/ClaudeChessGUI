@@ -4,6 +4,9 @@ import Foundation
 public enum PieceColor: String, Equatable, CaseIterable {
     case white = "w"
     case black = "b"
+
+    /// The other color.
+    public var opposite: PieceColor { self == .white ? .black : .white }
 }
 
 /// The six kinds of chess piece. Raw values are the standard one-letter
@@ -38,5 +41,13 @@ public struct Piece: Equatable, Hashable {
     public var fenCharacter: Character {
         let letter = kind.rawValue
         return color == .white ? Character(letter) : Character(letter.lowercased())
+    }
+
+    /// Builds a piece from a FEN letter (uppercase = White, lowercase = Black),
+    /// or returns nil if the character is not a valid piece letter.
+    public init?(fenCharacter c: Character) {
+        let isWhite = c.isUppercase
+        guard let kind = PieceKind(rawValue: String(c).uppercased()) else { return nil }
+        self.init(color: isWhite ? .white : .black, kind: kind)
     }
 }

@@ -86,7 +86,11 @@ final class EngineSession: ObservableObject {
     func analyze(fen: String, sideToMove: PieceColor) {
         self.sideToMove = sideToMove
         pendingFEN = fen
-        if isReady { startAnalysingPending() }
+        if isReady {
+            // UCI requires stopping the current search before changing position.
+            if analysing { engine?.send("stop") }
+            startAnalysingPending()
+        }
     }
 
     /// Tells the engine to stop searching (keeps the process alive).

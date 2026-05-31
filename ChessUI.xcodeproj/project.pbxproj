@@ -27,6 +27,14 @@
 		AB0000000000000000000113 /* UCIEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000E /* UCIEngine.swift */; };
 		AB0000000000000000000114 /* UCIProtocolTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000011 /* UCIProtocolTests.swift */; };
 		AB0000000000000000000115 /* UCIEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000012 /* UCIEngineTests.swift */; };
+		AB0000000000000000000116 /* Move.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000013 /* Move.swift */; };
+		AB0000000000000000000117 /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000014 /* GameState.swift */; };
+		AB0000000000000000000118 /* Move.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000013 /* Move.swift */; };
+		AB0000000000000000000119 /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000014 /* GameState.swift */; };
+		AB000000000000000000011A /* MoveGenerationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000015 /* MoveGenerationTests.swift */; };
+		AB000000000000000000011B /* GameController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000016 /* GameController.swift */; };
+		AB000000000000000000011C /* GameController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000016 /* GameController.swift */; };
+		AB000000000000000000011D /* GameControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000017 /* GameControllerTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -47,6 +55,11 @@
 		AB0000000000000000000010 /* EngineConfigView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineConfigView.swift; sourceTree = "<group>"; };
 		AB0000000000000000000011 /* UCIProtocolTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UCIProtocolTests.swift; sourceTree = "<group>"; };
 		AB0000000000000000000012 /* UCIEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UCIEngineTests.swift; sourceTree = "<group>"; };
+		AB0000000000000000000013 /* Move.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Move.swift; sourceTree = "<group>"; };
+		AB0000000000000000000014 /* GameState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameState.swift; sourceTree = "<group>"; };
+		AB0000000000000000000015 /* MoveGenerationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoveGenerationTests.swift; sourceTree = "<group>"; };
+		AB0000000000000000000016 /* GameController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameController.swift; sourceTree = "<group>"; };
+		AB0000000000000000000017 /* GameControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameControllerTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -85,9 +98,12 @@
 				AB0000000000000000000004 /* Square.swift */,
 				AB0000000000000000000009 /* Piece.swift */,
 				AB000000000000000000000A /* Position.swift */,
+				AB0000000000000000000013 /* Move.swift */,
+				AB0000000000000000000014 /* GameState.swift */,
 				AB000000000000000000000D /* UCIProtocol.swift */,
 				AB000000000000000000000E /* UCIEngine.swift */,
 				AB000000000000000000000F /* EngineSession.swift */,
+				AB0000000000000000000016 /* GameController.swift */,
 				AB0000000000000000000010 /* EngineConfigView.swift */,
 				AB000000000000000000000B /* Assets.xcassets */,
 			);
@@ -99,6 +115,8 @@
 			children = (
 				AB0000000000000000000007 /* SquareTests.swift */,
 				AB000000000000000000000C /* PositionTests.swift */,
+				AB0000000000000000000015 /* MoveGenerationTests.swift */,
+				AB0000000000000000000017 /* GameControllerTests.swift */,
 				AB0000000000000000000011 /* UCIProtocolTests.swift */,
 				AB0000000000000000000012 /* UCIEngineTests.swift */,
 			);
@@ -217,9 +235,12 @@
 				AB0000000000000000000104 /* Square.swift in Sources */,
 				AB0000000000000000000108 /* Piece.swift in Sources */,
 				AB0000000000000000000109 /* Position.swift in Sources */,
+				AB0000000000000000000116 /* Move.swift in Sources */,
+				AB0000000000000000000117 /* GameState.swift in Sources */,
 				AB000000000000000000010E /* UCIProtocol.swift in Sources */,
 				AB000000000000000000010F /* UCIEngine.swift in Sources */,
 				AB0000000000000000000110 /* EngineSession.swift in Sources */,
+				AB000000000000000000011B /* GameController.swift in Sources */,
 				AB0000000000000000000111 /* EngineConfigView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -233,6 +254,11 @@
 				AB000000000000000000010B /* Piece.swift in Sources */,
 				AB000000000000000000010C /* Position.swift in Sources */,
 				AB000000000000000000010D /* PositionTests.swift in Sources */,
+				AB0000000000000000000118 /* Move.swift in Sources */,
+				AB0000000000000000000119 /* GameState.swift in Sources */,
+				AB000000000000000000011A /* MoveGenerationTests.swift in Sources */,
+				AB000000000000000000011C /* GameController.swift in Sources */,
+				AB000000000000000000011D /* GameControllerTests.swift in Sources */,
 				AB0000000000000000000112 /* UCIProtocol.swift in Sources */,
 				AB0000000000000000000113 /* UCIEngine.swift in Sources */,
 				AB0000000000000000000114 /* UCIProtocolTests.swift in Sources */,
